@@ -1,239 +1,852 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="pt-BR">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Daily Online</title>
-
-<style>
-
-* {
-box-sizing: border-box;
-}
-
-body {
-margin: 0;
-background: #f2f2f7;
-color: #1c1c1e;
-font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-"Helvetica Neue", sans-serif;
-}
-
-header {
-padding: 55px 22px 25px;
-background: #f2f2f7;
-}
-
-.logo {
-font-size: 45px;
-font-weight: 700;
-letter-spacing: -1.5px;
-}
-
-.subtitle {
-margin-top: 5px;
-color: #8e8e93;
-font-size: 16px;
-}
-
-main {
-max-width: 650px;
-margin: auto;
-padding: 10px 18px 50px;
-}
-
-.month {
-font-size: 27px;
-font-weight: 700;
-margin: 25px 5px 15px;
-letter-spacing: -0.5px;
-}
-
-.entry {
-background: white;
-border-radius: 30px;
-padding: 20px;
-margin-bottom: 30px;
-box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-}
-
-
-/* NOTA FIXADA */
-
-.nota-fixada {
-background: #fce4ec;
-border-radius: 25px;
-padding: 20px;
-margin-bottom: 30px;
-box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-}
-
-.nota-fixada .pin {
-font-size: 14px;
-color: #8e8e93;
-font-weight: 600;
-}
-
-.nota-fixada h2 {
-font-size: 20px;
-margin: 8px 0;
-}
-
-.nota-fixada p {
-font-size: 16px;
-line-height: 1.55;
-margin: 0;
-}
-
-
-.date {
-color: #8e8e93;
-font-size: 14px;
-font-weight: 600;
-text-transform: uppercase;
-}
-
-.title {
-font-size: 21px;
-font-weight: 600;
-margin-top: 8px;
-letter-spacing: -0.3px;
-}
-
-.time {
-color: #8e8e93;
-font-size: 13px;
-margin-top: 5px;
-}
-
-.text {
-font-size: 16px;
-line-height: 1.55;
-margin-top: 15px;
-white-space: pre-line;
-}
-
-footer {
-text-align: center;
-color: #8e8e93;
-font-size: 13px;
-padding: 25px;
-}
-
-</style>
-
-</head>
-
-<body>
-
-<header>
-
-<div class="logo">daily online</div>
-
-<div class="subtitle">minhas memórias, pensamentos e dias.</div>
-
-</header>
-
-
-<main>
-
-
-<!-- NOTA FIXADA -->
-
-<div class="nota-fixada">
-
-<div class="pin">📌 NOTA FIXADA</div>
-
-<p>
-<p>
-As palavras e frases que surgem no mais profundo do meu coração e se preenchem na minha mente.
-Fiz esse site para mostrar aquilo que tenho dificuldade em dizer com a minha voz e espero inspirar você também a escrever aqueles seus sentimentos que dão um nó na sua garganta
-</p>
-
-</div>
-
-
-<div class="month">Setembro 2026</div>
-
-
-<article class="entry">
-
-<div class="date">07 SET</div>
-
-<div class="title">
-algumas coisas que pensei hoje
-</div>
-
-<div class="time">
-21:43
-</div>
-
-<div class="text">
-Hoje eu comecei uma coisa nova.
-
-Talvez esse seja o começo de um lugar onde eu possa guardar tudo aquilo que escrevo e não quero esquecer.
-</div>
-
-</article>
-
-
-<article class="entry">
-
-<div class="date">10 SET</div>
-
-<div class="title">
-meu primeiro dia
-</div>
-
-<div class="time">
-08:30
-</div>
-
-<div class="text">
-Hoje estou começando a construir o Daily Online.
-Quero que esse seja um lugar para guardar minhas memórias, pensamentos e escritos.
-</div>
-
-</article>
-
-
-<div class="month">Agosto 2026</div>
-
-
-<article class="entry">
-
-<div class="date">28 AGO</div>
-
-<div class="title">
-uma memória antiga
-</div>
-
-<div class="time">
-22:10
-</div>
-
-<div class="text">
-Existem dias que continuam vivendo dentro da gente.
-</div>
-
-</article>
-
-
-</main>
-
-
-<footer>
-
-daily online · um lugar para guardar o que não quero esquecer.
-
-</footer>
-
-
-</body>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Daily Public Online · Leitura</title>
+    <script>
+      /* Aplica as configurações salvas do leitor (aparência e tamanho
+         do texto) antes da pintura, para a página já abrir do jeito
+         que ele deixou. */
+      (function () {
+        try {
+          var c = JSON.parse(localStorage.getItem("daily-public-online-leitura-config") || "null");
+          if (c) {
+            if (c.tema === "claro" || c.tema === "escuro") document.documentElement.setAttribute("data-tema", c.tema);
+            if (c.fonte) document.documentElement.setAttribute("data-fonte", c.fonte);
+          }
+        } catch (e) { /* sem armazenamento: vale o padrão do sistema */ }
+      })();
+    </script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --bg: #f1f1ed;
+        --bg-elev: #ffffff;
+        --bg-soft: #e9e9e5;
+        --ink: #232326;
+        --ink-2: #5f5f66;
+        --ink-3: #9c9ca3;
+        --line: #deded9;
+        --accent: #e0447c;
+        --accent-ink: #b92e5d;
+        --accent-soft: #fdeef3;
+        --vermelho: #e5484d;
+        --vermelho-forte: #c93338;
+        --shadow-card: 0 1px 3px rgba(30, 30, 35, .04), 0 14px 34px -14px rgba(30, 30, 35, .16);
+        --radius: 20px;
+        --fs-texto: 1.03rem;
+        --painel-w: min(300px, 84vw);
+      }
+      /* Modo escuro: vale pelo sistema (quando o leitor não escolheu)
+         ou pela escolha manual em Configurações (data-tema="escuro"). */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-tema="claro"]) {
+          --bg: #0e0e10;
+          --bg-elev: #1f1f22;
+          --bg-soft: #2b2b2f;
+          --ink: #f5f5f7;
+          --ink-2: #c7c7cc;
+          --ink-3: #8e8e96;
+          --line: #343438;
+          --accent: #ff8fb3;
+          --accent-ink: #ffb3c9;
+          --accent-soft: #3a2530;
+          --vermelho: #e5484d;
+          --vermelho-forte: #c93338;
+          --shadow-card: 0 1px 3px rgba(0,0,0,.35), 0 14px 34px -14px rgba(0,0,0,.65);
+        }
+      }
+      :root[data-tema="escuro"] {
+        --bg: #0e0e10;
+        --bg-elev: #1f1f22;
+        --bg-soft: #2b2b2f;
+        --ink: #f5f5f7;
+        --ink-2: #c7c7cc;
+        --ink-3: #8e8e96;
+        --line: #343438;
+        --accent: #ff8fb3;
+        --accent-ink: #ffb3c9;
+        --accent-soft: #3a2530;
+        --vermelho: #e5484d;
+        --vermelho-forte: #c93338;
+        --shadow-card: 0 1px 3px rgba(0,0,0,.35), 0 14px 34px -14px rgba(0,0,0,.65);
+        color-scheme: dark;
+      }
+      :root[data-tema="claro"] { color-scheme: light; }
+      /* Tamanho do texto escolhido em Configurações */
+      :root[data-fonte="pequeno"] { --fs-texto: .94rem; }
+      :root[data-fonte="grande"] { --fs-texto: 1.17rem; }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.5;
+        padding-bottom: 72px;
+        overflow-x: clip;
+      }
+      button, input { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+
+      .wrap {
+        max-width: 700px; margin: 0 auto; padding: 0 20px;
+        transition: transform .3s ease;
+      }
+      body.arrastando-painel .wrap { transition: none; }
+
+      /* ---------- Topo ---------- */
+      header.topo { padding: 34px 0 6px; }
+      h1.titulo {
+        margin: 0; font-size: 2.35rem; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em;
+      }
+      /* ---------- Busca e filtros ---------- */
+      .busca { margin-top: 26px; position: relative; }
+      .busca svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+      .busca input {
+        width: 100%; min-height: 46px; border: 1px solid var(--line); border-radius: 14px;
+        background: var(--bg-elev); padding: 10px 14px 10px 42px; font-size: 1rem; outline: none;
+      }
+      .busca input:focus { border-color: var(--accent); }
+      .busca input::placeholder { color: var(--ink-3); }
+      .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+      .chip {
+        min-height: 38px; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2);
+        border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: .9rem;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .chip .qtd {
+        font-size: .78rem; font-weight: 700; background: var(--bg-soft); color: var(--ink-2);
+        border-radius: 999px; padding: 1px 8px; font-variant-numeric: tabular-nums;
+      }
+      .chip[aria-pressed="true"] { background: #e0447c; border-color: #e0447c; color: #ffffff; }
+      .chip[aria-pressed="true"] .qtd { background: rgba(255,255,255,.25); color: inherit; }
+
+      /* ---------- Linha do tempo ---------- */
+      .mes-titulo {
+        position: sticky; top: 0; z-index: 3;
+        margin: 30px -20px 12px; padding: 10px 20px 8px;
+        background: var(--bg);
+        font-size: 1.28rem; font-weight: 800; letter-spacing: -0.01em;
+        display: flex; align-items: baseline; gap: 10px;
+      }
+      .mes-titulo .qtd { font-size: .85rem; font-weight: 600; color: var(--ink-3); }
+
+      .entrada {
+        background: var(--bg-elev); border: 0; border-radius: 26px;
+        box-shadow: var(--shadow-card); padding: 20px 22px;
+        margin-bottom: 14px;
+      }
+      .entrada .data-linha {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-bottom: 12px; padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+      .entrada .data-texto {
+        font-size: .94rem; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums;
+        letter-spacing: .01em;
+      }
+      /* ---------- Deslizar: marcador escondido atrás da nota ---------- */
+      .deslizar {
+        position: relative; margin-bottom: 14px; border-radius: 26px;
+      }
+      .deslizar .entrada {
+        margin-bottom: 0; position: relative; z-index: 2;
+        touch-action: pan-y; will-change: transform;
+        transition: transform .22s ease;
+      }
+      .deslizar.arrastando .entrada { transition: none; }
+      .deslizar-fundo {
+        position: absolute; inset: 0 auto 0 0; width: 176px; z-index: 1;
+        display: none; align-items: center; padding-left: 4px;
+      }
+      .deslizar.visivel .deslizar-fundo { display: flex; }
+      .marcador-acao {
+        border: 0; background: transparent; padding: 6px 4px;
+        display: flex; flex-direction: column; align-items: center; gap: 7px;
+      }
+      .marcador-pilula {
+        width: 118px; height: 64px; border-radius: 999px;
+        background: var(--vermelho); color: #ffffff;
+        display: grid; place-items: center;
+        box-shadow: 0 10px 22px -10px rgba(197, 48, 49, .55);
+        transition: background .15s ease, transform .15s ease;
+      }
+      .marcador-acao:hover .marcador-pilula { background: var(--vermelho-forte); }
+      .marcador-acao:active .marcador-pilula { transform: scale(.96); }
+      .marcador-acao:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 3px; border-radius: 18px; }
+      .marcador-acao[aria-pressed="true"] .marcador-pilula { background: var(--vermelho-forte); }
+      .marcador-rotulo {
+        font-size: .82rem; font-weight: 600; color: var(--ink-2);
+        white-space: nowrap; line-height: 1.2; text-align: center;
+      }
+      .entrada .texto {
+        margin: 0; color: var(--ink); font-size: var(--fs-texto); line-height: 1.68;
+        white-space: pre-wrap; overflow-wrap: break-word;
+      }
+
+      /* ---------- Vazio ---------- */
+      .vazio {
+        margin-top: 34px; text-align: center; padding: 44px 26px;
+        background: var(--bg-elev); border: 0; border-radius: var(--radius);
+        box-shadow: var(--shadow-card);
+      }
+      .vazio .bola {
+        width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
+        background: var(--accent-soft); display: grid; place-items: center; color: var(--accent);
+      }
+      .vazio h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; }
+      .vazio p { margin: 0 auto; color: var(--ink-2); font-size: .98rem; line-height: 1.6; max-width: 26rem; }
+
+      footer.rodape {
+        margin-top: 44px; text-align: center; color: var(--ink-3); font-size: .88rem; font-weight: 500;
+      }
+      footer.rodape .coracao { color: var(--accent); }
+
+      /* ---------- Painel lateral (arrastar da borda da tela) ---------- */
+      .scrim {
+        position: fixed; inset: 0; z-index: 35;
+        background: rgba(18, 18, 22, .45);
+        opacity: 0; pointer-events: none; transition: opacity .3s ease;
+      }
+      body.painel-aberto .scrim { opacity: 1; pointer-events: auto; }
+      body.arrastando-painel .scrim { transition: none; }
+      .painel {
+        position: fixed; top: 0; bottom: 0; left: 0; z-index: 40;
+        width: var(--painel-w);
+        background: var(--bg-elev);
+        padding: calc(22px + env(safe-area-inset-top)) 16px 22px;
+        transform: translateX(-104%);
+        visibility: hidden;
+        transition: transform .3s ease, visibility 0s linear .3s;
+        box-shadow: 18px 0 44px -18px rgba(20, 20, 25, .35);
+        overflow-y: auto;
+      }
+      body.painel-aberto .painel, body.arrastando-painel .painel {
+        visibility: visible; transition: transform .3s ease;
+      }
+      body.painel-aberto .painel { transform: translateX(0); }
+      body.arrastando-painel .painel { transition: none; }
+      body.painel-aberto .wrap { transform: translateX(var(--painel-w)); }
+      .painel-item {
+        width: 100%; border: 0; background: transparent; color: var(--ink);
+        display: flex; align-items: center; gap: 13px;
+        padding: 10px 12px; border-radius: 16px;
+        font-size: 1.02rem; font-weight: 600; text-align: left;
+      }
+      .painel-item:hover { background: var(--bg-soft); }
+      .painel-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .painel-item .icone {
+        width: 44px; height: 44px; flex: none; border-radius: 50%;
+        background: var(--accent-soft); color: var(--accent);
+        display: grid; place-items: center;
+      }
+
+      /* ---------- Folha de configurações ---------- */
+      .folha-fundo {
+        position: fixed; inset: 0; z-index: 60;
+        background: rgba(18, 18, 22, .45);
+        opacity: 0; pointer-events: none; transition: opacity .28s ease;
+      }
+      body.folha-aberta .folha-fundo { opacity: 1; pointer-events: auto; }
+      .folha {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 61;
+        max-width: 700px; margin: 0 auto;
+        background: var(--bg-elev);
+        border-radius: 26px 26px 0 0;
+        box-shadow: 0 -18px 44px -18px rgba(20, 20, 25, .35);
+        padding: 12px 22px calc(28px + env(safe-area-inset-bottom));
+        transform: translateY(106%);
+        visibility: hidden;
+        transition: transform .32s ease, visibility 0s linear .32s;
+      }
+      body.folha-aberta .folha {
+        transform: translateY(0); visibility: visible; transition: transform .32s ease;
+      }
+      .folha .pegador {
+        width: 40px; height: 5px; border-radius: 999px;
+        background: var(--line); margin: 2px auto 14px;
+      }
+      .folha-topo {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .folha-topo h2 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; }
+      .folha-fechar {
+        width: 38px; height: 38px; flex: none; border: 0; border-radius: 50%;
+        background: var(--bg-soft); color: var(--ink-2);
+        display: grid; place-items: center;
+      }
+      .folha-fechar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .config-grupo { margin-top: 24px; }
+      .config-rotulo {
+        margin: 0 0 10px; font-size: .86rem; font-weight: 700;
+        letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3);
+      }
+      .seg {
+        display: flex; gap: 4px; padding: 4px;
+        background: var(--bg-soft); border-radius: 999px;
+      }
+      .seg button {
+        flex: 1 1 0; border: 0; background: transparent; color: var(--ink-2);
+        border-radius: 999px; padding: 9px 6px; min-height: 42px;
+        font-weight: 600; font-size: .95rem;
+      }
+      .seg button[aria-pressed="true"] {
+        background: #e0447c; color: #ffffff;
+        box-shadow: 0 3px 10px -2px rgba(30, 30, 35, .25);
+      }
+      .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .deslizar .entrada, .marcador-pilula, .wrap, .painel, .scrim, .folha, .folha-fundo { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scrim" id="scrimPainel" aria-hidden="true"></div>
+    <aside class="painel" id="painel" aria-label="Painel lateral" aria-hidden="true">
+      <button type="button" class="painel-item" id="btnConfig">
+        <span class="icone">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </span>
+        <span>Configurações</span>
+      </button>
+    </aside>
+
+    <div class="wrap">
+      <header class="topo">
+        <h1 class="titulo">Daily Public Online</h1>
+      </header>
+
+      <div class="busca">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9c9ca3" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="campoBusca" type="search" placeholder="Buscar nos textos…" aria-label="Buscar nos textos" autocomplete="off" />
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar textos">
+        <button type="button" class="chip" id="chipTodas" aria-pressed="true">Todas <span class="qtd" id="qtdTodas"></span></button>
+        <button type="button" class="chip" id="chipFavoritas" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5h10c.3 0 .5.2.5.5v16.2c0 .4-.5.7-.9.4L12 17.4l-4.6 3.2c-.4.3-.9 0-.9-.4V4c0-.3.2-.5.5-.5z"/></svg>
+          Favoritas <span class="qtd" id="qtdFavoritas"></span>
+        </button>
+      </div>
+
+      <main id="lista" aria-live="polite"></main>
+
+      <footer class="rodape">Daily Public Online · textos de Hillary <span class="coracao" aria-hidden="true">♥</span></footer>
+    </div>
+
+    <div class="folha-fundo" id="folhaFundo"></div>
+    <section class="folha" id="folhaConfig" role="dialog" aria-modal="true" aria-labelledby="folhaTitulo" aria-hidden="true">
+      <div class="pegador" aria-hidden="true"></div>
+      <div class="folha-topo">
+        <h2 id="folhaTitulo">Configurações</h2>
+        <button type="button" class="folha-fechar" id="btnFecharFolha" aria-label="Fechar configurações">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+
+      <div class="config-grupo">
+        <p class="config-rotulo" id="rotuloAparencia">Aparência</p>
+        <div class="seg" role="group" aria-labelledby="rotuloAparencia">
+          <button type="button" id="temaClaro" aria-pressed="false">Modo claro</button>
+          <button type="button" id="temaEscuro" aria-pressed="false">Modo escuro</button>
+        </div>
+      </div>
+
+      <div class="config-grupo">
+        <p class="config-rotulo" id="rotuloFonte">Tamanho do texto</p>
+        <div class="seg" role="group" aria-labelledby="rotuloFonte">
+          <button type="button" id="fontePequeno" aria-pressed="false">Pequeno</button>
+          <button type="button" id="fonteMedio" aria-pressed="false">Médio</button>
+          <button type="button" id="fonteGrande" aria-pressed="false">Grande</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      /* ============================================================
+         TEXTOS PUBLICADOS — somente leitura.
+         Os favoritos de cada visitante ficam salvos no navegador
+         dele (localStorage), nunca no site.
+         ============================================================ */
+      var ENTRADAS = [
+        { id: "2026-12-07-a", data: "Seg. 7 de dez. de 2026", mes: "Dezembro de 2026",
+          texto: "Agora beira noite, me encontro escrevendo de novo, estou me sentindo um pouco quieta de mais, sua falta está começando a mexer profundamente comigo, talvez eu esteja carente de atenção, mas não qualquer atenção, em especial quero a sua e apenas ela\n\nSe eu estivesse conversando com você agora, sei que tudo seria diferente, principalmente oque eu sinto e penso nesse momento, você era parte da minha rotina, sem você é tudo muito quieto e vazio, peço que volte quanto antes para me preencher de novo e fazer parte disso tudo mais uma vez, fazer parte da minha vida mais uma vez, que seja a ultima vez, sem termino, apenas sentimentos contínuos e que se eternizem em nós" },
+        { id: "2026-11-23-a", data: "Seg. 23 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "O amor não vai me encontrar de novo, eu não vou deixar, se ele não for você" },
+        { id: "2026-11-21-a", data: "Sáb. 21 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "As noites quentes tem cheiro de pólen" },
+        { id: "2026-11-21-b", data: "Sáb. 21 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Eu sou a cara de um homem que eu nem sequer conheço" },
+        { id: "2026-11-19-a", data: "Qui. 19 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Você tem o corte de cabelo perfeito que fica lindo independente do tamanho\nSeus olhos são puxados e tem mais cílios que os meus\nSeus sorriso sem graça é a coisa mais perfeita que existe\nSeus charminhos são tão bons que eu nunca me esqueço\nSeu abraço me cobre de um jeito surreal\nSeu jeito bobo de beijar me deixa besta" },
+        { id: "2026-11-17-a", data: "Ter. 17 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Essas dificuldades, essa angustia, senhor é por que te pedi demais? eu fui contigo meu pai imatura de mais? o senhor vai me abençoar mais, sei que vai, mas e agora senhor onde eu devo pisar? onde os meus olhos devem reluzir? onde as coisas vão fluir melhor? e sei também que perguntas de mais vão apenas piorar, mas queria tanto saber os planos do senhor" },
+        { id: "2026-11-15-a", data: "Dom. 15 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Nas horas iguais, eu desejo você\nPara as poucas orações, também você\nSe passasse uma estrela cadente, você\nOu assoprando a vela do meu aniversário\nEu deixaria de pedir dinheiro pra fada do dente, pra pedir uma outra carta sua\nPro universo eu jogo mais energias sobre nós dois de novo, do que para eu mesma\nMeu primeiro desejo pro gênio da lâmpadas, ou todos os três, seria você" },
+        { id: "2026-11-08-a", data: "Dom. 8 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Acredito que, independente da idade, no fundo vou continuar sendo a mesma Hillary que eu tanto evito, com o mesmo sorrido que eu escondo e a mesma voz que eu odeio" },
+        { id: "2026-11-07-a", data: "Sáb. 7 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Eu sofri por opção minha mesmo, sofri por que eu quiz, poderia muito bem ter passado a vida inteira fazendo merda nenhuma e evitaria todo esse sofrimento" },
+        { id: "2026-11-07-b", data: "Sáb. 7 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Eu sou um quebra cabeça que não tem bordar retas, um quebra cabeça infinito" },
+        { id: "2026-11-07-c", data: "Sáb. 7 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "\"Um homem vai te tratar exatamente do jeito que ele acha que você vale aos olhos dele\"\nEu valia cartas, valia muito carinho e paciência, piadas fofas, momentos preciosos e olhares intensamente apaixonados" },
+        { id: "2026-11-03-a", data: "Ter. 3 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Talvez essa dor crie uma raiz tão profunda em mim que se torne parte do meu ser, quero consertar meu passado com você para não atormentar minha próxima reencarnação com essa pendência entre nós dois, por favor." },
+        { id: "2026-11-01-a", data: "Dom. 1 de nov. de 2026", mes: "Novembro de 2026",
+          texto: "Adiei dormir aquela noite enquanto você estava do meu lado por que tive medo de não aproveitar cada segundo com você, o medo de não ter você no dia seguinte era tão grande que fiquei te vendo dormir durante toda a madrugada, eu estava analisando tudo em você ao ponto de me esquecer do mundo, eu estava com tanto medo do futuro que quis ficar naquele mesmo instante para sempre" },
+        { id: "2026-10-29-a", data: "Qui. 29 de out. de 2026", mes: "Outubro de 2026",
+          texto: "Eu ja passei por isso uma vez, ja faz um ano desde então, mas ainda não cheguei a superar, agora mais madura estou passando pela mesma coisa de novo e me pergunto por que eu deixo acontecer, por que tanta imaturidade? esse erro não poderia ter se repetido" },
+        { id: "2026-10-27-a", data: "Ter. 27 de out. de 2026", mes: "Outubro de 2026",
+          texto: "Sempre pulei fases, evitei viver uma vida de adolescente aos meus 16, mas não pularia mais nada com você, passaria por tudo lentamente, sem pressa, com você eu teria a paciência que eu não tenho comigo mesma" },
+        { id: "2026-10-27-b", data: "Ter. 27 de out. de 2026", mes: "Outubro de 2026",
+          texto: "Me arrependo de ter apagado nossas mensagens" },
+        { id: "2026-10-26-a", data: "Seg. 26 de out. de 2026", mes: "Outubro de 2026",
+          texto: "Deus por que tantas humilhações? Por que estou passando por isso pai? fale comigo, converse comigo senhor" },
+        { id: "2026-10-26-b", data: "Seg. 26 de out. de 2026", mes: "Outubro de 2026",
+          texto: "Levo comigo tão pouco tempo de vida na terra que chega a ser insignificante, peço a Deus de todo coração que eu possa deixar algo de mim marcado na história, que me faça ser lembrada por todos os anos seguintes de minha morte" },
+        { id: "2026-10-16-a", data: "Sex. 16 de out. de 2026", mes: "Outubro de 2026",
+          texto: "Criei esse site para mostrar as meus pensamentos que surgem e se preenchem na minha mente, desejo inspirar você a também procurar uma maneira de expressar suas ideias e sentimentos" }
+      ];
+
+      /* ---------- Favoritos do visitante (navegador dele) ---------- */
+      var CHAVE_FAVS = "daily-public-online-leitura-favoritos";
+      var favoritos = {};
+      try {
+        var brutoSalvo = localStorage.getItem(CHAVE_FAVS);
+        if (brutoSalvo === null) {
+          /* Primeira visita: a entrada de 16 de out. de 2026 já nasce
+             marcada como favorita. Se o leitor removê-la pelo gesto de
+             deslizar, a lista dele é salva e ela não volta sozinha. */
+          favoritos["2026-10-16-a"] = true;
+        } else {
+          var salvos = JSON.parse(brutoSalvo || "[]");
+          if (Array.isArray(salvos)) {
+            salvos.forEach(function (id) { favoritos[id] = true; });
+          }
+        }
+      } catch (e) { favoritos = { "2026-10-16-a": true }; }
+
+      function salvarFavoritos() {
+        try {
+          localStorage.setItem(CHAVE_FAVS, JSON.stringify(Object.keys(favoritos)));
+        } catch (e) { /* navegador sem armazenamento: favoritos valem só nesta visita */ }
+      }
+
+      /* ---------- Estado da tela ---------- */
+      var filtro = "todas";
+      var busca = "";
+
+      var lista = document.getElementById("lista");
+      var campoBusca = document.getElementById("campoBusca");
+      var chipTodas = document.getElementById("chipTodas");
+      var chipFavoritas = document.getElementById("chipFavoritas");
+      var qtdTodas = document.getElementById("qtdTodas");
+      var qtdFavoritas = document.getElementById("qtdFavoritas");
+
+      var SVG_MARCADOR = '<svg width="21" height="21" viewBox="0 0 24 24" fill="PREENCHIMENTO" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10c.3 0 .5.2.5.5v16.2c0 .4-.5.7-.9.4L12 17.4l-4.6 3.2c-.4.3-.9 0-.9-.4V4c0-.3.2-.5.5-.5z"/></svg>';
+      function normalizar(s) {
+        return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function combinaBusca(e) {
+        var termo = normalizar(busca.trim());
+        if (!termo) return true;
+        return normalizar(e.texto).indexOf(termo) !== -1 || normalizar(e.data).indexOf(termo) !== -1;
+      }
+
+      function itensVisiveis() {
+        return ENTRADAS.filter(function (e) {
+          if (filtro === "favoritas" && !favoritos[e.id]) return false;
+          return combinaBusca(e);
+        });
+      }
+
+      function alternarFavorito(e) {
+        if (favoritos[e.id]) { delete favoritos[e.id]; } else { favoritos[e.id] = true; }
+        salvarFavoritos();
+        renderizar();
+      }
+
+      /* ---------- Deslizar (só na aba Todas) ----------
+         A nota arrasta para a direita e revela, escondido atrás dela,
+         o botão "Adicionar Marcador". O gesto é firme: precisa puxar
+         com decisão, o cartão acompanha com resistência e quase sem
+         efeito elástico. A rolagem vertical não é atrapalhada. */
+      var ABERTURA_DESLIZAR = 160;
+      var deslizarAberto = null; /* cartão .entrada atualmente aberto */
+
+      function fecharDeslizar(card) {
+        if (!card) return;
+        card.style.transform = "";
+        if (deslizarAberto === card) deslizarAberto = null;
+        var wrap = card.parentElement;
+        if (wrap) {
+          setTimeout(function () {
+            if (deslizarAberto !== card) wrap.classList.remove("visivel");
+          }, 240);
+        }
+      }
+
+      function ativarDeslizar(wrap, card, e) {
+        var inicioX = 0, inicioY = 0, base = 0, atual = 0;
+        var decidido = false, engatado = false, pid = null;
+
+        card.addEventListener("pointerdown", function (ev) {
+          if (ev.button !== undefined && ev.button !== 0) return;
+          if (deslizarAberto && deslizarAberto !== card) fecharDeslizar(deslizarAberto);
+          inicioX = ev.clientX; inicioY = ev.clientY;
+          base = deslizarAberto === card ? ABERTURA_DESLIZAR : 0;
+          atual = base;
+          decidido = false; engatado = false; pid = ev.pointerId;
+        });
+
+        card.addEventListener("pointermove", function (ev) {
+          if (pid === null || ev.pointerId !== pid) return;
+          var dx = ev.clientX - inicioX;
+          var dy = ev.clientY - inicioY;
+          if (!decidido) {
+            if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { pid = null; return; }
+            if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              decidido = true; engatado = true;
+              wrap.classList.add("arrastando");
+              wrap.classList.add("visivel");
+              try { card.setPointerCapture(ev.pointerId); } catch (err) {}
+            } else {
+              return;
+            }
+          }
+          if (!engatado) return;
+          var bruto = base + dx;
+          var resistido;
+          if (bruto <= 0) resistido = 0;
+          else if (bruto >= ABERTURA_DESLIZAR) resistido = ABERTURA_DESLIZAR + (bruto - ABERTURA_DESLIZAR) * 0.18;
+          else if (base > 0) resistido = bruto;
+          else resistido = bruto * 0.62;
+          atual = resistido;
+          card.style.transform = "translateX(" + atual + "px)";
+          if (ev.cancelable) ev.preventDefault();
+        });
+
+        function soltar() {
+          if (pid === null) return;
+          pid = null;
+          if (!engatado) return;
+          engatado = false; decidido = false;
+          wrap.classList.remove("arrastando");
+          if (atual > 62) {
+            card.style.transform = "translateX(" + ABERTURA_DESLIZAR + "px)";
+            deslizarAberto = card;
+            wrap.classList.add("visivel");
+          } else {
+            fecharDeslizar(card);
+          }
+        }
+        card.addEventListener("pointerup", soltar);
+        card.addEventListener("pointercancel", soltar);
+      }
+
+      function criarCartao(e, comDeslizar) {
+        var fav = !!favoritos[e.id];
+        var card = document.createElement("article");
+        card.className = "entrada";
+
+        var linha = document.createElement("div");
+        linha.className = "data-linha";
+        var dataTxt = document.createElement("span");
+        dataTxt.className = "data-texto";
+        dataTxt.textContent = e.data;
+        linha.appendChild(dataTxt);
+        card.appendChild(linha);
+
+        var p = document.createElement("p");
+        p.className = "texto";
+        p.textContent = e.texto;
+        card.appendChild(p);
+
+        if (!comDeslizar) return card;
+
+        var wrap = document.createElement("div");
+        wrap.className = "deslizar";
+
+        var fundo = document.createElement("div");
+        fundo.className = "deslizar-fundo";
+        var acao = document.createElement("button");
+        acao.type = "button";
+        acao.className = "marcador-acao";
+        acao.setAttribute("aria-pressed", fav ? "true" : "false");
+        acao.setAttribute("aria-label", fav ? "Remover esta entrada dos favoritos" : "Adicionar marcador a esta entrada");
+        var pilula = document.createElement("span");
+        pilula.className = "marcador-pilula";
+        pilula.innerHTML = SVG_MARCADOR.replace("PREENCHIMENTO", fav ? "currentColor" : "currentColor");
+        acao.appendChild(pilula);
+        var rotulo = document.createElement("span");
+        rotulo.className = "marcador-rotulo";
+        rotulo.textContent = fav ? "Remover dos favoritos" : "Adicionar Marcador";
+        acao.appendChild(rotulo);
+        acao.addEventListener("click", function () { alternarFavorito(e); });
+        fundo.appendChild(acao);
+        wrap.appendChild(fundo);
+        wrap.appendChild(card);
+        wrap._cartao = card;
+        ativarDeslizar(wrap, card, e);
+        return wrap;
+      }
+
+      function renderizar() {
+        var totalFavs = ENTRADAS.filter(function (e) { return !!favoritos[e.id]; }).length;
+        qtdTodas.textContent = ENTRADAS.length;
+        qtdFavoritas.textContent = totalFavs;
+        chipTodas.setAttribute("aria-pressed", filtro === "todas" ? "true" : "false");
+        chipFavoritas.setAttribute("aria-pressed", filtro === "favoritas" ? "true" : "false");
+
+        lista.innerHTML = "";
+        deslizarAberto = null;
+        var itens = itensVisiveis();
+
+        if (itens.length === 0) {
+          var vazio = document.createElement("div");
+          vazio.className = "vazio";
+          if (filtro === "favoritas" && !busca.trim()) {
+            vazio.innerHTML =
+              '<div class="bola">' + SVG_MARCADOR.replace("PREENCHIMENTO", "none") + "</div>" +
+              "<h2>Nenhum favorito ainda</h2>" +
+              "<p>Quando um texto tocar você, volte à aba Todas, arraste a nota para o lado e toque em Adicionar Marcador. Ele fica guardado aqui, neste aparelho, só para você.</p>";
+          } else {
+            vazio.innerHTML =
+              '<div class="bola"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></div>' +
+              "<h2>Nada por aqui</h2>" +
+              "<p>Nenhum texto combina com a busca ou o filtro escolhido.</p>";
+          }
+          lista.appendChild(vazio);
+          return;
+        }
+
+        var mesAtual = "";
+        itens.forEach(function (e) {
+          if (e.mes !== mesAtual) {
+            mesAtual = e.mes;
+            var noMes = itens.filter(function (x) { return x.mes === mesAtual; }).length;
+            var h = document.createElement("h2");
+            h.className = "mes-titulo";
+            h.innerHTML = "";
+            h.appendChild(document.createTextNode(mesAtual));
+            var qtd = document.createElement("span");
+            qtd.className = "qtd";
+            qtd.textContent = noMes + (noMes === 1 ? " texto" : " textos");
+            h.appendChild(qtd);
+            lista.appendChild(h);
+          }
+
+          lista.appendChild(criarCartao(e, filtro === "todas"));
+        });
+      }
+
+      chipTodas.addEventListener("click", function () { filtro = "todas"; renderizar(); });
+      chipFavoritas.addEventListener("click", function () { filtro = "favoritas"; renderizar(); });
+      campoBusca.addEventListener("input", function () { busca = campoBusca.value; renderizar(); });
+
+      /* ============================================================
+         PAINEL LATERAL + CONFIGURAÇÕES
+         Arrastar a partir da borda esquerda da tela desliza a página
+         e revela o painel com a engrenagem de Configurações.
+         O gesto só nasce na borda (faixa fina), então não briga com
+         o deslizar das notas nem com a rolagem vertical.
+         As escolhas do leitor ficam salvas no navegador dele.
+         ============================================================ */
+      var CHAVE_CONFIG = "daily-public-online-leitura-config";
+      var config = { tema: null, fonte: "medio" };
+      try {
+        var cfgSalva = JSON.parse(localStorage.getItem(CHAVE_CONFIG) || "null");
+        if (cfgSalva) {
+          if (cfgSalva.tema === "claro" || cfgSalva.tema === "escuro") config.tema = cfgSalva.tema;
+          if (cfgSalva.fonte === "pequeno" || cfgSalva.fonte === "medio" || cfgSalva.fonte === "grande") config.fonte = cfgSalva.fonte;
+        }
+      } catch (e) { /* sem armazenamento: valem os padrões */ }
+
+      function salvarConfig() {
+        try { localStorage.setItem(CHAVE_CONFIG, JSON.stringify(config)); } catch (e) {}
+      }
+
+      var painelEl = document.getElementById("painel");
+      var scrimEl = document.getElementById("scrimPainel");
+      var wrapEl = document.querySelector(".wrap");
+      var folhaEl = document.getElementById("folhaConfig");
+      var btnTemaClaro = document.getElementById("temaClaro");
+      var btnTemaEscuro = document.getElementById("temaEscuro");
+      var btnFontePequeno = document.getElementById("fontePequeno");
+      var btnFonteMedio = document.getElementById("fonteMedio");
+      var btnFonteGrande = document.getElementById("fonteGrande");
+
+      function temaEfetivo() {
+        if (config.tema) return config.tema;
+        return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "escuro" : "claro";
+      }
+
+      function atualizarConfigUI() {
+        var t = temaEfetivo();
+        btnTemaClaro.setAttribute("aria-pressed", t === "claro" ? "true" : "false");
+        btnTemaEscuro.setAttribute("aria-pressed", t === "escuro" ? "true" : "false");
+        btnFontePequeno.setAttribute("aria-pressed", config.fonte === "pequeno" ? "true" : "false");
+        btnFonteMedio.setAttribute("aria-pressed", config.fonte === "medio" ? "true" : "false");
+        btnFonteGrande.setAttribute("aria-pressed", config.fonte === "grande" ? "true" : "false");
+      }
+
+      function aplicarTema(t) {
+        config.tema = t;
+        document.documentElement.setAttribute("data-tema", t);
+        salvarConfig();
+        atualizarConfigUI();
+      }
+
+      function aplicarFonte(f) {
+        config.fonte = f;
+        if (f === "medio") document.documentElement.removeAttribute("data-fonte");
+        else document.documentElement.setAttribute("data-fonte", f);
+        salvarConfig();
+        atualizarConfigUI();
+      }
+
+      btnTemaClaro.addEventListener("click", function () { aplicarTema("claro"); });
+      btnTemaEscuro.addEventListener("click", function () { aplicarTema("escuro"); });
+      btnFontePequeno.addEventListener("click", function () { aplicarFonte("pequeno"); });
+      btnFonteMedio.addEventListener("click", function () { aplicarFonte("medio"); });
+      btnFonteGrande.addEventListener("click", function () { aplicarFonte("grande"); });
+      if (window.matchMedia) {
+        var mqTema = window.matchMedia("(prefers-color-scheme: dark)");
+        if (mqTema.addEventListener) mqTema.addEventListener("change", atualizarConfigUI);
+      }
+      atualizarConfigUI();
+
+      /* ---------- Abrir / fechar painel e folha ---------- */
+      var painelAberto = false;
+      var folhaAberta = false;
+
+      function larguraPainel() { return painelEl.offsetWidth || 300; }
+
+      function limparArrastoPainel() {
+        document.body.classList.remove("arrastando-painel");
+        painelEl.style.transform = "";
+        wrapEl.style.transform = "";
+        scrimEl.style.opacity = "";
+      }
+
+      function marcarPainelVisivel(visivel) {
+        painelEl.setAttribute("aria-hidden", visivel ? "false" : "true");
+        try { painelEl.inert = !visivel; } catch (e) {}
+      }
+      marcarPainelVisivel(false);
+
+      function abrirPainel() {
+        painelAberto = true;
+        limparArrastoPainel();
+        document.body.classList.add("painel-aberto");
+        marcarPainelVisivel(true);
+      }
+
+      function fecharPainel() {
+        painelAberto = false;
+        limparArrastoPainel();
+        document.body.classList.remove("painel-aberto");
+        marcarPainelVisivel(false);
+      }
+
+      function abrirFolha() {
+        folhaAberta = true;
+        fecharPainel();
+        document.body.classList.add("folha-aberta");
+        folhaEl.setAttribute("aria-hidden", "false");
+      }
+
+      function fecharFolha() {
+        folhaAberta = false;
+        document.body.classList.remove("folha-aberta");
+        folhaEl.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("btnConfig").addEventListener("click", abrirFolha);
+      document.getElementById("btnFecharFolha").addEventListener("click", fecharFolha);
+      document.getElementById("folhaFundo").addEventListener("click", fecharFolha);
+      scrimEl.addEventListener("click", function () { if (painelAberto) fecharPainel(); });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Escape") return;
+        if (folhaAberta) fecharFolha();
+        else if (painelAberto) fecharPainel();
+      });
+
+      /* ---------- Gesto da borda da tela ----------
+         Começa só numa faixa fina da borda esquerda (ou, com o painel
+         aberto, num arrastar para a esquerda sobre a área escurecida).
+         Exige movimento horizontal decidido; se for vertical, solta
+         para a rolagem normal da página. */
+      var BORDA = 28;
+      var gPid = null, gInicioX = 0, gInicioY = 0, gBase = 0, gAtual = 0;
+      var gCandidato = false, gEngatado = false, gDecidido = false;
+
+      document.addEventListener("pointerdown", function (ev) {
+        if (folhaAberta) return;
+        if (ev.button !== undefined && ev.button !== 0) return;
+        var daBorda = !painelAberto && ev.clientX <= BORDA;
+        var sobreScrim = painelAberto && ev.target === scrimEl;
+        if (!daBorda && !sobreScrim) return;
+        gPid = ev.pointerId;
+        gInicioX = ev.clientX; gInicioY = ev.clientY;
+        gBase = painelAberto ? larguraPainel() : 0;
+        gAtual = gBase;
+        gCandidato = true; gEngatado = false; gDecidido = false;
+      }, true);
+
+      document.addEventListener("pointermove", function (ev) {
+        if (!gCandidato || ev.pointerId !== gPid) return;
+        var dx = ev.clientX - gInicioX;
+        var dy = ev.clientY - gInicioY;
+        if (!gDecidido) {
+          if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) { gCandidato = false; gPid = null; return; }
+          if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            gDecidido = true; gEngatado = true;
+            marcarPainelVisivel(true);
+            document.body.classList.add("arrastando-painel");
+            /* Se alguma nota estava aberta/arrastando, volta ao lugar:
+               quem manda agora é o gesto da tela toda. */
+            if (deslizarAberto) fecharDeslizar(deslizarAberto);
+            lista.querySelectorAll(".deslizar .entrada").forEach(function (c) { c.style.transform = ""; });
+            lista.querySelectorAll(".deslizar").forEach(function (w) { w.classList.remove("visivel", "arrastando"); });
+          } else {
+            return;
+          }
+        }
+        if (!gEngatado) return;
+        ev.stopPropagation();
+        if (ev.cancelable) ev.preventDefault();
+        var w = larguraPainel();
+        var pos = gBase + dx;
+        if (pos < 0) pos = 0;
+        if (pos > w) pos = w + (pos - w) * 0.15;
+        gAtual = pos;
+        painelEl.style.transform = "translateX(" + (pos - w) + "px)";
+        wrapEl.style.transform = "translateX(" + pos + "px)";
+        scrimEl.style.opacity = String(Math.min(1, pos / w));
+      }, true);
+
+      function soltarGesto() {
+        if (!gCandidato && !gEngatado) return;
+        var estavaEngatado = gEngatado;
+        gCandidato = false; gEngatado = false; gDecidido = false; gPid = null;
+        if (!estavaEngatado) return;
+        if (gAtual > larguraPainel() * 0.35) abrirPainel();
+        else fecharPainel();
+      }
+      document.addEventListener("pointerup", soltarGesto, true);
+      document.addEventListener("pointercancel", soltarGesto, true);
+
+      renderizar();
+    </script>
+  </body>
 </html>
