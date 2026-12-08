@@ -1,1 +1,1 @@
-# Dailyonline
+# Daily
